@@ -304,7 +304,19 @@ footer{border-top:1px solid var(--hairline)}
   .foot-in .links{margin-left:0}
 }
 </style>
-</head>
+<style>#year27{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;gap:4%;border-block:1px solid #d3a84c66;padding:4rem 0;margin-bottom:4rem}
+#year27 .folio{letter-spacing:.15em;font-size:.8rem;color:var(--gold-soft)}
+#year27 h2{font:normal clamp(2.25rem,4vw,3.8rem)/1.08 var(--serif);margin:1rem 0}
+#year27 em,.press-pair a{color:var(--gold-soft)}
+.words{display:flex;gap:.5rem;margin:1.4rem 0;flex-wrap:wrap}
+.words button{font:inherit;cursor:pointer;padding:.55rem 1rem;border:1px solid var(--gold);border-radius:3rem;color:var(--cream);background:transparent;min-height:44px}
+.words button[aria-pressed=true]{background:var(--gold-soft);color:#171310}
+#prompt27{font:italic 1.4rem/1.4 var(--serif);min-height:4.3em;margin:0}
+.press-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.press-pair img{display:block;width:100%;height:auto;margin-bottom:.75rem}
+.press-pair a{font-size:.93rem;line-height:1.4}
+@media(max-width:760px){#year27{grid-template-columns:1fr;gap:1rem;padding:2rem 0}.words button{padding:.5rem .8rem}}
+</style></head>
 <body>
 <!--
 THESIS: Dawn Press Co's own listing art is the proof — hang it like a gallery
@@ -351,15 +363,14 @@ its provenance.
   <!-- ── Hero ── -->
   <section class="hero">
     <div>
-      <h1 class="rise">New beginnings, <em>pressed on paper.</em></h1>
+      <h1 class="rise">Make room <em>for 2027.</em></h1>
       <p class="story rise d1">
         <strong>Dawn Press Co</strong> is a one-woman shop making beautiful,
-        useful paper goods: planners that run your season, trackers that keep your
-        money honest, and wall art that finally looks like home.
+        useful paper goods, including vision boards, affirmation cards and wall art that looks like home.
       </p>
       <div class="cta-row rise d2">
         <a class="pill" href="https://thedawnpressco.etsy.com" data-etsy>Shop on Etsy</a>
-        <a class="ghost" href="#firstlook">Get the first look</a>
+        <a class="ghost" href="#year27">Find your word</a>
       </div>
       <p class="cta-note rise d3">Instant downloads. Print at home, keep forever.</p>
     </div>
@@ -372,6 +383,31 @@ its provenance.
     </figure>
   </section>
 
+  <section id="year27" aria-labelledby="year-title">
+    <div class="press-copy">
+      <p class="folio">DAWN PRESS CO　 /　 2027</p>
+      <h2 id="year-title">What’s going on <em>your board?</em></h2>
+      <p>Take a minute for yourself. Pick a word, grab a pen and finish the thought on paper.</p>
+      <div class="words" role="group" aria-label="Choose a word for the year">
+        <button aria-pressed="true">Rest</button><button aria-pressed="false">Joy</button><button aria-pressed="false">Courage</button>
+      </div>
+      <blockquote aria-live="polite" id="prompt27">One thing I’m taking off my plate this year is…</blockquote>
+    </div>
+    <div class="press-pair">
+      <a href="https://thedawnpressco.etsy.com/listing/4571670616/2027-vision-board-kit-printable-word-art"><img src="pin/img/w3-07.jpg" width="1000" height="1500" alt="Word art from the 2027 Vision Board Kit">Shop the Vision Board Kit ↗</a>
+      <a href="https://thedawnpressco.etsy.com/listing/4571655309/2027-affirmation-deck-printable-36-self"><img src="pin/img/w3-08.jpg" width="1000" height="1500" alt="A printable affirmation card from the deck">Shop the 36-card deck ↗</a>
+    </div>
+  </section>
+  <script>
+  (() => {
+    const choices = document.querySelectorAll('#year27 button');
+    const prompts = ['One thing I’m taking off my plate this year is…','The last time I laughed until I cried, I was…','The first small step I can take this Friday is…'];
+    choices.forEach((button,i)=>button.addEventListener('click',()=>{
+      choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      document.getElementById('prompt27').textContent=prompts[i];
+    }));
+  })();
+  </script>
   <!-- ── The collection ── -->
   <section id="collection" class="head">
     <h2>Off the press, onto your wall.</h2>
